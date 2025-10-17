@@ -1,0 +1,31 @@
+{
+    "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+    "packageRules": [
+        {
+            "matchManagers": [
+                "dockerfile"
+            ],
+            "pinDigests": false,
+            "rangeStrategy": "bump-major"
+        },
+        {
+            "matchManagers": [
+                "github-actions"
+            ],
+            "pinDigests": false,
+            "rangeStrategy": "bump-major"
+        },
+        {
+            "description": "Update GitHub Runner version in Dockerfile",
+            "matchFiles": [
+                "Dockerfile"
+            ],
+            "matchStrings": [
+                "ARG RUNNER_VERSION=(?<currentValue>.*)"
+            ],
+            "depNameTemplate": "actions/runner",
+            "datasourceTemplate": "github-releases",
+            "extractVersionTemplate": "^v(?<version>.*)$"
+        }
+    ]
+}
